@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1b">
+  <meta name="description" content="Imagine AI — create images with Perchance or your configured image API.">
+  <title>Imagine AI — Image Studio</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Imagine AI home"><img src="assets/logo.svg" alt="" width="38" height="38"><span>imagine<span class="brand-accent">.ai</span></span></a>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-label">YOUR CREATIVE STUDIO</span><a class="help-link" href="README.md" target="_blank">Setup guide ↗</a></div>
+  </header>
+  <main class="shell">
+    <section class="intro"><div class="eyebrow"><span class="sparkle">✦</span> AI IMAGE GENERATOR</div><h1>Dream it.<br><span>Make it real.</span></h1><p>Turn a few words into something worth looking at.</p></section>
+    <section class="workspace">
+      <div class="panel composer">
+        <div class="mode-tabs" role="tablist" aria-label="Generation mode">
+          <button class="mode-tab active" id="tab-custom" role="tab" aria-selected="true" aria-controls="custom-panel" data-mode="custom"><span>✳</span> Custom AI</button>
+          <button class="mode-tab" id="tab-perchance" role="tab" aria-selected="false" aria-controls="perchance-panel" data-mode="perchance"><span>✧</span> Perchance</button>
+        </div>
+        <div class="mode-note" id="mode-note">Generate with your own compatible image API. Your key stays on your server.</div>
+        <div id="custom-panel" role="tabpanel" aria-labelledby="tab-custom">
+          <label class="field-label" for="prompt">YOUR PROMPT <span class="optional">Be as descriptive as you like</span></label>
+          <textarea id="prompt" rows="4" placeholder="A tiny astronaut tending a garden on the moon, cinematic soft light..." maxlength="1500"></textarea>
+          <label class="field-label negative-label" for="negative-prompt">NEGATIVE PROMPT <span class="optional">Optional</span></label>
+          <input id="negative-prompt" type="text" placeholder="blurry, low quality, text, watermark">
+          <div class="option-grid">
+            <div><label class="field-label" for="style">STYLE</label><select id="style"><option value="anime">Anime</option><option value="realistic">Photorealistic</option><option value="3d">3D render</option><option value="fantasy">Fantasy</option><option value="">No style</option></select></div>
+            <div><label class="field-label" for="aspect">FORMAT</label><select id="aspect"><option value="square">Square · 1:1</option><option value="portrait">Portrait · 2:3</option><option value="landscape">Landscape · 3:2</option></select></div>
+          </div>
+          <button class="generate-btn" id="generate"><span class="button-icon">✦</span><span>Generate image</span><span class="button-arrow">→</span></button>
+          <p class="privacy-note">Custom mode sends prompts to the server endpoint you configure.</p>
+        </div>
+        <div id="perchance-panel" class="perchance-panel hidden" role="tabpanel" aria-labelledby="tab-perchance">
+          <div class="perchance-callout"><span class="callout-icon">✧</span><div><strong>Open Perchance in the studio</strong><p>Use the embedded generator below. Perchance is a third-party service and may have its own usage and privacy terms.</p></div></div>
+          <div class="embed-wrap"><iframe id="perchance-frame" title="Perchance image generator" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write" src="https://perchance.org/ai-text-to-image-generator"></iframe></div>
+          <a class="external-link" href="https://perchance.org/ai-text-to-image-generator" target="_blank" rel="noopener">If the embedded generator does not load, open Perchance in a new tab ↗</a>
+        </div>
+      </div>
+      <div class="panel preview-panel">
+        <div class="panel-heading"><div><span class="section-kicker">YOUR CANVAS</span><h2>Preview</h2></div><button class="icon-btn" id="clear-gallery" title="Clear generation history" aria-label="Clear generation history">⌫</button></div>
+        <div class="preview-stage" id="preview-stage"><div class="empty-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-center">✦</div></div><div class="empty-copy"><strong>Your next idea starts here</strong><span>Describe an image and hit generate</span></div><div class="loading-state hidden" id="loading"><div class="loader"></div><strong>Making something magical</strong><span>This usually takes a few moments</span></div><div class="error-state hidden" id="error"></div><img id="result-image" class="result-image hidden" alt="Generated artwork"><div class="result-actions hidden" id="result-actions"><a id="download" download="imagine-ai.png" class="download-btn">Download image ↓</a></div></div>
+        <div class="history-heading"><div><span class="section-kicker">KEEP YOUR FAVORITES</span><h3>Recent creations</h3></div><span id="history-count" class="history-count">0 / 12</span></div>
+        <div class="gallery" id="gallery"><div class="gallery-empty">Your generated images will appear here.</div></div>
+      </div>
+    </section>
+    <footer>Made for curious minds <span>·</span> Configure your provider in <code>config/config.example.js</code></footer>
+  </main>
+  <script src="config/config.example.js"></script><script src="js/perchance.js"></script><script src="js/custom-ai.js"></script><script src="js/app.js"></script>
+</body>
+</html>
